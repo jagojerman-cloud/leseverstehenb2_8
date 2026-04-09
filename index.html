@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Lückentext – Familienformen</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#e6f7ff;
+padding:30px;
+}
+
+.wrapper{
+max-width:1200px;
+margin:auto;
+}
+
+.layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.box{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.text{
+line-height:1.7;
+}
+
+.lucke{
+background:#eee;
+padding:4px 8px;
+border-radius:4px;
+font-weight:bold;
+}
+
+.option{
+display:flex;
+gap:10px;
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+margin:8px 0;
+}
+
+.option:hover{
+background:#e8f7ff;
+}
+
+input{
+width:50px;
+padding:4px;
+}
+
+.correct{
+background:#b9f6ca;
+}
+
+.wrong{
+background:#ffcdd2;
+}
+
+.buttons{
+text-align:center;
+margin-top:25px;
+}
+
+button{
+padding:12px 22px;
+margin:6px;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+.check{
+background:#4CAF50;
+color:white;
+}
+
+.restart{
+background:#f44336;
+color:white;
+}
+
+.result{
+margin-top:20px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="layout">
+
+<div class="box">
+
+<h2>Familienformen im Wandel</h2>
+
+<div class="text">
+
+<p>
+Die traditionelle Familie, bestehend aus Vater, Mutter und Kindern, galt lange als gesellschaftliche Norm. 
+<span class="lucke">[1]</span> 
+Heute existieren jedoch zahlreiche alternative Lebensformen.
+</p>
+
+<p>
+Dazu gehören unter anderem Patchworkfamilien und Alleinerziehende. 
+<span class="lucke">[2]</span> 
+Auch gleichgeschlechtliche Partnerschaften mit Kindern werden zunehmend akzeptiert.
+</p>
+
+<p>
+Diese Entwicklung hängt mit gesellschaftlichen Veränderungen zusammen. 
+<span class="lucke">[3]</span> 
+Individuelle Lebensentwürfe spielen eine immer größere Rolle.
+</p>
+
+<p>
+Gleichzeitig stehen moderne Familien vor neuen Herausforderungen. 
+<span class="lucke">[4]</span> 
+Die Vereinbarkeit von Beruf und Familie ist oft schwierig.
+</p>
+
+<p>
+Auch die Rollenverteilung innerhalb der Familie hat sich verändert. 
+<span class="lucke">[5]</span> 
+Traditionelle Erwartungen werden zunehmend hinterfragt.
+</p>
+
+<p>
+Insgesamt lässt sich sagen, dass Familienformen heute vielfältiger sind als früher. 
+<span class="lucke">[6]</span> 
+Diese Vielfalt wird in vielen Gesellschaften als Bereicherung gesehen.
+</p>
+
+</div>
+
+</div>
+
+<div class="box">
+
+<h3>Welche Sätze passen in die Lücken?</h3>
+<p>Zwei Sätze passen nicht.</p>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>A</b> Dennoch verliert dieses Modell zunehmend an Bedeutung.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>B</b> Dadurch entstehen neue Anforderungen an staatliche Unterstützungssysteme.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>C</b> Diese Vielfalt spiegelt sich auch in rechtlichen Regelungen wider.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>D</b> Dies ist unter anderem auf veränderte Werte und Normen zurückzuführen.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>E</b> Häufig übernehmen beide Elternteile berufliche Verpflichtungen.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>F</b> Gleichzeitig gewinnen neue Familienkonstellationen an Sichtbarkeit.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>G</b> Viele Menschen leben heute allein ohne Familie.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>H</b> Kinder spielen gern mit ihren Freunden im Park.
+</div>
+
+</div>
+
+</div>
+
+<div class="buttons">
+<button class="check" onclick="checkAnswers()">Antworten überprüfen</button>
+<button class="restart" onclick="restart()">Neu starten</button>
+</div>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+const solutions={
+"A":1,
+"F":2,
+"D":3,
+"B":4,
+"E":5,
+"C":6
+};
+
+function checkAnswers(){
+
+let score=0;
+
+document.querySelectorAll(".option").forEach(opt=>{
+
+let letter=opt.querySelector("b").innerText;
+let value=opt.querySelector("input").value;
+
+if(value==="") return;
+
+if(solutions[letter]==value){
+opt.classList.add("correct");
+score++;
+}else{
+opt.classList.add("wrong");
+}
+
+});
+
+document.getElementById("result").innerText="Ergebnis: "+score+" / 6 richtig";
+
+}
+
+function restart(){
+
+document.querySelectorAll("input").forEach(i=>i.value="");
+
+document.querySelectorAll(".option").forEach(opt=>{
+opt.classList.remove("correct","wrong");
+});
+
+document.getElementById("result").innerText="";
+
+}
+
+</script>
+
+</body>
+</html>
